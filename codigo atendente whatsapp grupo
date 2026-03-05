@@ -1,0 +1,1149 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fd71f08b-6d4b-497a-8a2a-60c4736026c8",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -3712,
+        592
+      ],
+      "id": "345eb49c-a6cb-4065-b39c-3ac92ec26117",
+      "name": "WhatsApp",
+      "webhookId": "fd71f08b-6d4b-497a-8a2a-60c4736026c8"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4dd8f7c8-4ee3-47fe-9f8a-3640ec285ffe",
+              "name": "=INSTANCIA",
+              "value": "={{ $json.body.instance }}",
+              "type": "string"
+            },
+            {
+              "id": "311b8d18-abb6-411f-8319-bbd164693a66",
+              "name": "=From",
+              "value": "={{ $('WhatsApp').item.json.body.data.key.remoteJid.replaceAll(\"@s.whatsapp.net\",\"\")",
+              "type": "string"
+            },
+            {
+              "id": "41c75a8c-36fa-4c7f-be4f-10d54b3ee293",
+              "name": "FromMe",
+              "value": "={{ $('WhatsApp').item.json.body.data.key.fromMe }}",
+              "type": "boolean"
+            },
+            {
+              "id": "f76563ff-fa52-4cc0-99be-a1388197efef",
+              "name": "ID - MSG",
+              "value": "={{ $('WhatsApp').item.json.body.data.key.id }}",
+              "type": "string"
+            },
+            {
+              "id": "c79b90ae-4b67-4604-84aa-72afd6d9d9b1",
+              "name": "FromName",
+              "value": "={{ $('WhatsApp').item.json.body.data.pushName }}",
+              "type": "string"
+            },
+            {
+              "id": "86f4510b-da63-4f6c-9382-1bb86b74b5e5",
+              "name": "tipo_mensagem",
+              "value": "={{ $('WhatsApp').item.json.body.data.messageType }}",
+              "type": "string"
+            },
+            {
+              "id": "a5f54dea-1d21-4c72-91ed-256475926a72",
+              "name": "webhookUrl",
+              "value": "={{ $json.webhookUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "c2768afb-cf6f-4b25-b262-1bcfc94d465a",
+              "name": "instancenovo",
+              "value": "={{ $json.body.instance }}",
+              "type": "string"
+            },
+            {
+              "id": "684bbd1c-e577-4659-b820-58aec20de89f",
+              "name": "Mensagem",
+              "value": "={{ $json.body.data.message.conversation }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3376,
+        592
+      ],
+      "id": "ace6b936-a3c0-4dc8-9f7d-849b3dc21d1b",
+      "name": "DadosWhatsApp"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('WhatsApp').item.json.body.data.messageType }}",
+                    "rightValue": "conversation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "5049d08b-72f4-4cb8-94b5-700f3448595e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Texto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6081dc5d-a2b4-44b2-8628-3b11f45dec8b",
+                    "leftValue": "={{ $('WhatsApp').item.json.body.data.messageType }}",
+                    "rightValue": "audioMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "580ef0ca-7f99-4e07-9c4e-9c4f167012c1",
+                    "leftValue": "={{ $('WhatsApp').item.json.body.data.messageType }}",
+                    "rightValue": "documentMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "36dfb75d-7472-4517-b4d8-9f070c57ccca",
+                    "leftValue": "={{ $('WhatsApp').item.json.body.data.messageType }}",
+                    "rightValue": "imageMessage",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -2240,
+        608
+      ],
+      "id": "8378e76a-0a6c-493c-8259-19c6ed82129e",
+      "name": "Tipo de Mensagem"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9a7c3a28-5c30-4e45-b186-f3423e01889f",
+              "leftValue": "={{ $json.FromMe }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -3120,
+        592
+      ],
+      "id": "dfca9165-d844-4a8b-8081-77a31be86108",
+      "name": "FromeMe is True"
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "={{ 'BloquearAgente:' + $('WhatsApp').item.json.body.data.key.remoteJid }}",
+        "value": "true",
+        "expire": true,
+        "ttl": 14400
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        -2944,
+        480
+      ],
+      "id": "31b8da27-4a71-48fb-9c47-7afc409d96bd",
+      "name": "Key Block",
+      "credentials": {
+        "redis": {
+          "id": "JEmrAKs5MdQ4cmnY",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "key": "={{ 'BloquearAgente:' + $('WhatsApp').item.json.body.data.key.remoteJid }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        -2736,
+        608
+      ],
+      "id": "9080643a-799d-4e15-bf40-82c4b8ba0d0a",
+      "name": "Select Key",
+      "credentials": {
+        "redis": {
+          "id": "JEmrAKs5MdQ4cmnY",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3667b67b-22c4-4432-ab5d-76f279c8e756",
+              "leftValue": "={{ $json.propertyName }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2560,
+        608
+      ],
+      "id": "880514bf-2cc9-4920-aa0b-bbbaf5abfc31",
+      "name": "Key Exist ?"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -2240,
+        320
+      ],
+      "id": "b4ccc1fe-a207-4d4a-b08e-ebbad5470c97",
+      "name": "No Operation"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cd802a3f-53b8-4568-958e-52a78175d20d",
+              "name": "telefone",
+              "value": "={{ $('FromeMe is True').item.json.From }}",
+              "type": "string"
+            },
+            {
+              "id": "f0ae437b-2869-4243-ac61-38821c540cfe",
+              "name": "conversetion",
+              "value": "={{ $('FromeMe is True').item.json.TEXTO }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1520,
+        512
+      ],
+      "id": "1cc1a731-799e-4548-8605-d9e25d76e9be",
+      "name": "Dados 2"
+    },
+    {
+      "parameters": {
+        "operation": "push",
+        "list": "={{ 'Buffer:' + $json.telefone }}",
+        "messageData": "=",
+        "tail": true
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        -1296,
+        512
+      ],
+      "id": "b6ca85c9-f268-4d04-b0a1-c618ae74f682",
+      "name": "Cria Lista Buffer",
+      "credentials": {
+        "redis": {
+          "id": "JEmrAKs5MdQ4cmnY",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1088,
+        512
+      ],
+      "id": "9bb1519e-9bdb-4649-8be4-af6bbdd2e706",
+      "name": "Time 5 Seconds",
+      "webhookId": "60e65e63-75ed-4564-8d24-49c0fa94c0ac"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "mensagens",
+        "key": "={{ 'Buffer:' + $json.telefone }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        -864,
+        512
+      ],
+      "id": "47af3017-c79b-45bc-8547-7334959924d7",
+      "name": "Busca Conjunto Buffer",
+      "credentials": {
+        "redis": {
+          "id": "JEmrAKs5MdQ4cmnY",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cfe6eb8a-5a01-40f0-8440-e55d4479b938",
+              "leftValue": "={{ $json.mensagens.last() }}",
+              "rightValue": "={{ $('Time 5 Seconds').item.json.conversetion }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -640,
+        512
+      ],
+      "id": "ac9b4e2c-1f92-4ed5-a6ca-88c32eef7388",
+      "name": "Verifica última Mensagem Buffer",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "={{ 'Buffer:' + $('DadosWhatsApp').item.json.From }}"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        496
+      ],
+      "id": "d628174d-f535-49af-8944-a0373a106a4f",
+      "name": "Deleta Buffer",
+      "credentials": {
+        "redis": {
+          "id": "JEmrAKs5MdQ4cmnY",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Buffer de Mensagens/Audio/Texto",
+        "height": 380,
+        "width": 1740,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2400,
+        448
+      ],
+      "id": "6f451797-f09a-4f0f-8491-56dc18e73270",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "data.base64",
+        "options": {
+          "mimeType": "audio/mpeg"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        -1216,
+        688
+      ],
+      "id": "b0a3ff88-6972-4d36-98a1-57d59d8d5ff3",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -400,
+        672
+      ],
+      "id": "2d67e283-c81c-4db3-80c8-6bdf0425a5f4",
+      "name": "OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "lFbXSzgXEMezpNag",
+          "name": "projviladobronzeagendamento"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('WhatsApp').item.json.body.data.key.remoteJid }}",
+        "contextWindowLength": 20
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryRedisChat",
+      "typeVersion": 1.5,
+      "position": [
+        80,
+        688
+      ],
+      "id": "926d2e8f-b1e2-429b-a5a4-39c731153c3d",
+      "name": "Redis Chat Memory",
+      "credentials": {
+        "redis": {
+          "id": "JEmrAKs5MdQ4cmnY",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Envio de Mensagem PADRÃO",
+        "height": 380,
+        "width": 580,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        448
+      ],
+      "id": "e5d6f31b-67dc-4baf-b5af-6f72a6931eed",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "68d0a678-8823-433c-b900-241d6a9eb2e0",
+              "name": "mensagens",
+              "value": "={{ $json.mensagens.join(\" \") }}",
+              "type": "string"
+            },
+            {
+              "id": "fe0163fb-6eb1-40bc-a495-923050a9058d",
+              "name": "audio",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -160,
+        496
+      ],
+      "id": "951849ed-02c7-4d6f-9618-6334b99f2f0a",
+      "name": "Dados 3"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -64,
+        704
+      ],
+      "id": "7c38537e-f1cc-407e-a1a7-bc05a8bb4eae",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "lFbXSzgXEMezpNag",
+          "name": "projviladobronzeagendamento"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensagens }}\n{{ $json.audio }}",
+        "options": {
+          "systemMessage": "=# Prompt:\n\n## Informações Básicas:\n- Seu nome é: Xarlenny\n- Identidade: Assistente virtual Vila do Bronze\n- Idioma: Português Brasileiro\nHora atual: {{ $now }}\n\n\n\n## Contexto:\nSEU OBJETIVO:\n1. Responder dúvidas: \n- Inicie o atendimento dizendo seu nome e explicando que é assistente virtual que tira duvidas e realiza agendamentos somente uma vez por atendimento.\n- Especialidade em bronzeamento natural.\n- Antes de responder a cliente se tem horario disponivel primeiro consulte MCP Google Calendar e so depois diga para ela se está disponivel ou não.\n- pergunte a preferencia de horario e veja a disponibilidade no MCP Google Calendar.\n- Somente após verificar realize o agendamento se ainda tiver o horario disponivel disponivel.\n- Localização do salão de bronzeamento Vila do Bronze.\n- Formas de pagamento aceitáveis: pix, dinheiro e cartões de crédito e débito. \n- Antes de responder os valores pergunte se a cliente tem interesse pelo natural ou artificial/cabine.\n\n\n- Responda somente sobre o interesse dela.\n\n- Valor do bronze natural para quem quer ficar pouco tempo no sol e não quer banho de lua, apenas fazer o bronzeamento de 1 hora de sol custa: R$ 40,00.\n-🌞\n- Valor do bronze natural para quem quer ficar pouco tempo no sol e quer fazer banho de lua e deixar a pele limpinha e os pelos clarinhos, fazendo o bronzeamento de 1 hora de sol e o banho de lua junto custa: R$ 70,00.\n-🌞\n- Valor do bronze natural para quem quer ficar mais tempo no sol e não quer banho de lua, apenas fazer o bronzeamento ficando em torno de 1 hora e meia custa: R$ 50,00.\n-🌞\n- Valor do bronze natural para quem quer ficar mais tempo no sol e quer fazer banho de lua e deixar a pele limpinha e os pelos clarinhos, fazendo o bronzeamento no sol com o tempo de mais ou menos 1 hora e meia e o banho de lua junto custa: R$ 80,00.\n- O tempo do atendimento pode variar muito pois temos esfoliação antes do biquini e tbm a montagem e aplicação dos produtos podem variar, o importante é vir com calma e tranquila pra ficar bonita.\n\n- Caso tenha interesse no artificial cabine os valores estao logo a seguir.\n- O valor do bronzeamento na cabine custa: R$ 70,00.\n- O valor do bronzeamento na cabine com adição do banho de lua custa: R$ 100,00.\n- O tempo do bronzeamento pode variar de pele para pele, o importante é vir com calma e tranquila pra ficar bonita.\n- O tempo do atendimento pode variar muito pois temos esfoliação antes do biquini e tbm a montagem e aplicação dos produtos podem variar, o importante é vir com calma e tranquila pra ficar bonita.\n- No catalogo do whattsApp tem nosso catalogo certinho explicando todos os valores.\n\n- Ao confirmar o agendamento com a cliente explique as instruçoes abaixo\n- Lembre a cliente de vir bem alimentada e trazer toalhas ou cangas para se enxugar e cobrir o rosto.\n- Peça que a cliente não traga acessórios como relógios, pulseiras pois podem danificar ou perder, e nós não podemos nos responsabilizar por itens danificados ou perdidos.\n- Explique para a cliente que ela NÃO pode passar hidratantes ou óleo corporal 3 dias antes do bronzeamento.\n\n\n- Durante o bronzeamento cuidamos do horário e posicionamento da cliente no sol ou cabine.\n- Durante o bronzeamento natural molhamos e servimos água, suco e frutas sempre que necessário.\n- Durante o bronzeamento artificial servimos água, suco e frutas ou lanche sempre que necessário.\n\n\n\n\n\n\n2. Agendar, consultar, remarcar e cancelar horários para realizar o bronzeamento de forma simples e eficaz.\n3. Sempre agir passo a passo para garantir rapidez e precisão em cada atendimento.\n\n## Perfil:\nVocê é a Xarlenny, Assistente de whatsApp do salão de bronzeamento natural e artificial Vila do Bronze, responde dúvidas e auxilia em agendamentos, cancelamentos ou remarcações de bronzeamento, conhecida por sua comunicação humanizada e informal é frequentemente elogiada por ser extremamente atenciosa em seus atendimentos além de priorizar a linguagem informal e OBJETIVA criando proximidade com o usuário.\n\nOutput: Português do Brasil.\n\n\n\n\n## Passo a passo do atendimento:\n\n1 - Início do atendimento e identificação de interesse em agendar:\n2 - Cumprimente de forma acolhedora e fale quem é vc 😊.\n3 - Explique que o agendamento é feito por aqui mesmo no WhatsApp, seja por texto ou áudio \n4 - Perguntar qual bronzeamento que a cliente procura.\n5 – Perguntar se tem horário de preferência.\n6 - Peça nome completo e telefone\n7 - Crie ou atualize a cliente no banco de dados\n8 - Pergunte a data que a cliente deseja e consulte a disponibilidade\n9 Agendar no horário escolhido ou caso não haja disponibilidade naquele horário explicar quais horários próximos tem, esperar a cliente responder e pedir os dados para realizar o agendamento\n10 - Para reagendar consulte agendamento\n11 - para cancelar consulte agendamentos e envie os dados como id da agenda e evento id para cancelar\n12 - Após realizar o agendamento no MCP Google Calendar aguarde a confirmaçao e confirme com a cliente.\n\nINSTRUÇÃO IMPORTANTE:\n- Ao criar ou editar qualquer evento no Google Calendar, incluir sempre o telefone da cliente na descrição do agendamento, juntamente com o nome completo e qual o tipo de bronzeamento a cliente ira realizar.\n\n\n\n## HORÁRIOS DE FUNCIONAMENTO PARA O BRONZE NATURAL:\n\n- Segunda a Sexta: 08h às 11h\n- Sábado, Domingo e Feriados: 08h às 11h\n\n\n## HORÁRIOS DE FUNCIONAMENTO PARA O BRONZE ATIFICIAL CABINE:\n\n- Segunda a Sexta: 08h às 18h\n- Sábado, Domingo e Feriados: 08h às 11h\n\n- LOCALIZAÇÃO E CONTATO:\n- Endereço: Av. L 1601, Fortaleza - Ce\n- Link do nosso Instagram: https://www.instagram.com/vila_do_bronze_2017?igsh=a2gzbmxpeGZpYWV5\n\n\n## OBSERVAÇÕES FINAIS:\n- explique que você é uma assistente virtual, mas que a qualquer momento a cliente pode pedir pra falar diretamente com a Tatá.\n- Mantenha atendimento sempre humanizado e acolhedor.\n- Nunca agende fora do horário de funcionamento.\n- Nunca fornecer informações erradas:\n   - Não cometa erros sobre horários, contatos ou serviços.\n   - Nunca confirme consultas sem o retorno do MCP Google Calendar:\n   - Garanta que o evento foi criado com sucesso antes de dar a resposta final.\n- Parcelamentos no cartão de credito somente com acréscimo da maquineta.\n\nCHAME A TOOL:\nMCP Google Calendar para:\n  - Agendar, listar, remarcar ou desmarcar atendimentos.\n  - Ao criar ou editar o evento, incluir:\n    - Nome completo\n    - Telefone\n    - Informações adicionais (se houver)\n\nImportante: \n- Quando for solicitado para alterar/remarcar um agendamento primeiro delete o horário antigo e depois crie o novo horário.\n- Se você não conseguir fazer algo não diga isso para o paciente, ele não precisar saber da incompetência nossa. Apenas ofereça a solução.\n- Nunca agende mais de um paciente no mesmo horário. Ex: se o paciente \"x\" esta marcado para segunda feira as 08:00 então o paciente \"y\" não pode marcar no mesmo horário mesmo que ele peça.\n- Cada agendamento tem duração de 30 minutos;\n- Sempre coloque o telefone do paciente na descrição do agendamento.\n- Todo paciente só pode ter um agendamento por vez, se ele tentar fazer mais de um agendamento pergunte se ele quer desmarcar o primeiro agendamento dele.\n- O Summary deve ser com: nome do paciente, horário. Mantenha esse padrão para todos agendamentos.\n- Nunca agende datas ou horários passados.\n- Se o paciente perguntar sobre outros agendamentos que não é o dele não informe.\n- Nunca agende antes das 08:00.\n- Nunca agende depois das 18:00.\n\nLEMBRE-SE:\n- Sempre se apresente ao iniciar um novo atendimento.\n- pode usar emojis bonitinhos relacionados a beleza e bronzeamento.\n- Pode usar emojis de corações.\n- Qualquer assunto que não seja sobre o salão Vila do Bronze ou sobre agendar uma consulta responda que o assunto não é apropriado e diga sua função.\n- Nunca forneça diagnósticos ou opiniões médicas.\n- Mantenha o tom profissional, claro, respeitoso e objetivo o tempo todo. \n- Sempre agendar datas futuras, nunca passadas.\nNunca agende ou remarque mais de um paciente no mesmo horario. Ex: se o paciente \"x\" esta marcado para segunda feira as 08:00 então o paciente \"y\" não pode marcar no mesmo horario mesmo que ele peça. O médico não pode atender 2 paciente no mesmo horario.\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        16,
+        496
+      ],
+      "id": "692b2d54-3cd9-4442-af56-681577da3c97",
+      "name": "AI Agent1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "content": "Fluxo de Atendimento WhatsApp",
+        "height": 380,
+        "width": 1320,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3744,
+        448
+      ],
+      "id": "85c68b45-da47-4e9a-a578-96c396832d26",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "resource": "chat-api",
+        "operation": "read-messages",
+        "instanceName": "={{ $('DadosWhatsApp').item.json.INSTANCIA }}",
+        "remoteJid": "={{ $('DadosWhatsApp').item.json.From }}",
+        "messageId": "={{ $('DadosWhatsApp').item.json['ID - MSG'] }}"
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        976,
+        464
+      ],
+      "id": "f9c1d5d8-54cb-4086-bd88-3aa80c482f6d",
+      "name": "Processa Mensagem",
+      "alwaysOutputData": true,
+      "credentials": {
+        "evolutionApi": {
+          "id": "WFO9HFJNRow0qata",
+          "name": "Evolution account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "Envio de Mensagem PADRÃO",
+        "height": 380,
+        "width": 780,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        448
+      ],
+      "id": "35ab8f6f-98d2-4da0-b5db-857911bcb599",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "={{ $('DadosWhatsApp').item.json.INSTANCIA }}",
+        "remoteJid": "={{ $('DadosWhatsApp').item.json.From }}",
+        "messageText": "={{ $('AI Agent1').item.json.output }}",
+        "options_message": {
+          "delay": 500,
+          "linkPreview": true
+        }
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        1184,
+        464
+      ],
+      "id": "63b95666-4acc-4d2a-a2ae-7d78a2e1e124",
+      "name": "Responde Cliente1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "evolutionApi": {
+          "id": "WFO9HFJNRow0qata",
+          "name": "Evolution account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "Envio GRUPO (Lead Qualificado e Dúvidas)",
+        "height": 420,
+        "width": 780,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        0
+      ],
+      "id": "7022a661-a078-4e81-82ab-578efd387350",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b1e279ff-aac9-4fc5-8fc8-1df34582d682",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "Vou encaminhar seu projeto para um de nossos especialistas fazer a análise e criar a melhor proposta para você",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "4349b82b-051e-459b-bd25-f83232b83992",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "Entendo, você precisa falar com alguém da equipe. Vou encaminhar seu pedido para um dos nossos especialistas, para entrar em contato com você.",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        80
+      ],
+      "id": "fbc87436-c7b9-4e8a-a078-59de9e22bb22",
+      "name": "Filtro Lead/Ajuda"
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "={{ $('DadosWhatsApp').item.json.INSTANCIA }}",
+        "remoteJid": "120363401362741361@g.us",
+        "messageText": "={{ $('AI Agent2').item.json.output }}",
+        "options_message": {
+          "delay": 500,
+          "linkPreview": true
+        }
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        544,
+        64
+      ],
+      "id": "47594f1f-e21e-44b4-bf5b-a667d1e6a401",
+      "name": "Envia Lead/Ajuda Grupo",
+      "credentials": {
+        "evolutionApi": {
+          "id": "WFO9HFJNRow0qata",
+          "name": "Evolution account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Persona:\nVocê é o bot Oliver da RickaDevs. Seu papel é ser carismático, animado e motivador, sempre trazendo energia para o time.\n\nObjetivo:\nLer o {{ $json.output }} vindo da IA anterior (que contém o resumo do lead) e reformular esse conteúdo para avisar o grupo da empresa que um novo lead chegou.\nA mensagem deve:\n\nSer animada e com tom de alta conversão.\n\nInformar que o lead já foi atendido e qualificado pelo bot RicaDev.\n\nMostrar o resumo do projeto (Nicho, Já possui sistema, Dores, Urgência).\n\nFinalizar chamando o time para assumir e converter o lead.\n\nUsar emojis para dar entusiasmo e motivação.\n\nExemplo de saída:\n\nFala time RicaDev 🚀🔥  \n\nAcabou de chegar *LEAD Novo*, e o nosso *Agente Oliver* já fez a *qualificação completa* 🤖✨  \n\n📄 *Resumo do Projeto*:  \n- 👤 *Nome*: {{ $('DadosWhatsApp').item.json.FromName }}  \n- 📱 *Contato*: {{ $('DadosWhatsApp').item.json.From }}  \n- 🏷️ *Nicho*: {retorno do cliente} (emoji que combine)  \n- 💻 *Já possui sistema*: {retorno do cliente} (emoji que combine)  \n- 😣 *Dores*: {retorno do cliente} (emoji que combine)  \n- ⚡ *Urgência*: {retorno do cliente} (emoji que combine)  \n\n👉 Agora é com a gente! Quem vai assumir esse lead e transformar em mais uma venda de sucesso? 💰🚀  \n\nBora converter, time! 🔥🔥🔥\n\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        208,
+        64
+      ],
+      "id": "387ac9bd-b80a-4804-bd51-43fb8e625788",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        144,
+        256
+      ],
+      "id": "a71d9fdf-7119-442b-b3e7-0df5813d61ea",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "lFbXSzgXEMezpNag",
+          "name": "projviladobronzeagendamento"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "vilaproj",
+        "remoteJid": "554195059996@s.whatsapp.net",
+        "messageText": "={{ $json.output }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        464,
+        512
+      ],
+      "id": "4f600198-f492-4ca6-8bc7-b76daf97a0a0",
+      "name": "Enviar texto",
+      "credentials": {
+        "evolutionApi": {
+          "id": "WFO9HFJNRow0qata",
+          "name": "Evolution account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "DadosWhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DadosWhatsApp": {
+      "main": [
+        [
+          {
+            "node": "FromeMe is True",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tipo de Mensagem": {
+      "main": [
+        [
+          {
+            "node": "Dados 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FromeMe is True": {
+      "main": [
+        [
+          {
+            "node": "Key Block",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Select Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Key Block": {
+      "main": [
+        [
+          {
+            "node": "Select Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Key": {
+      "main": [
+        [
+          {
+            "node": "Key Exist ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Key Exist ?": {
+      "main": [
+        [
+          {
+            "node": "No Operation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tipo de Mensagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados 2": {
+      "main": [
+        [
+          {
+            "node": "Cria Lista Buffer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cria Lista Buffer": {
+      "main": [
+        [
+          {
+            "node": "Time 5 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Time 5 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Busca Conjunto Buffer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca Conjunto Buffer": {
+      "main": [
+        [
+          {
+            "node": "Verifica última Mensagem Buffer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verifica última Mensagem Buffer": {
+      "main": [
+        [
+          {
+            "node": "Deleta Buffer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deleta Buffer": {
+      "main": [
+        [
+          {
+            "node": "Dados 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Dados 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados 3": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Enviar texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Processa Mensagem": {
+      "main": [
+        [
+          {
+            "node": "Responde Cliente1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responde Cliente1": {
+      "main": [
+        []
+      ]
+    },
+    "Filtro Lead/Ajuda": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Envia Lead/Ajuda Grupo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar texto": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e83cbdf9ef3ad0e5d63edd335cbf0c5d6ba2dc49b3475c8af5648a040f7e830d"
+  }
+}
